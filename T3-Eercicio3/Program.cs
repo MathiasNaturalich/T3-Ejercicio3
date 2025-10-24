@@ -10,28 +10,29 @@ namespace T3_Eercicio3
     {
         static void Main(string[] args)
         {
-            Random rnd = new Random(); //Para generar numeros aleatorios
-            List<int> edades = new List<int>(); //Genera una lista de enteros y las guarda
+            Random rnd = new Random();
+            List<int> edades = new List<int>();
 
-            Console.Write("Ingrese la cantidad de personas: "); //Muestra un mensaje para pedir el numero de personas qque desea ingresar
-            int n = int.Parse(Console.ReadLine()); //Lee lo escrito por el usuario y lo convierte en numero entero y lo guarda en variable n
+            Console.Write("Ingrese la cantidad de personas: ");
+            int n = int.Parse(Console.ReadLine());
 
-            for (int i = 0; i < n; i++) //Bucle que se repetira n veces 
+            for (int i = 0; i < n; i++)
             {
-                int edad = rnd.Next(5, 31); //Devuelve un numero entero mayor o igual a 5 y menor que 31
-                edades.Add(edad); //Agrega la edad generada a la lista edades
-                Console.WriteLine($"{edad}: {new string('*', edad)}"); //Muestra la edad y sus asteriscos
+                int edad = rnd.Next(5, 31);
+                edades.Add(edad);
+                Console.WriteLine($"{edad}: {new string('*', edad)}");
             }
 
-            int edadMayor = 0, suma = 0; //Declara las variables
-            foreach (int edad in edades) //Inicia un bucle
+            int edadMayor = 0, suma = 0;
+            foreach (int edad in edades)
             {
-                if (edad > edadMayor) edadMayor = edad; //Compara cada edad con la edad mas alta actual, y si la pasa se reemplazara
-                suma += edad; //Suma la edad actual a la variable, acumulando todas las edades necesarias
+                if (edad > edadMayor) edadMayor = edad;
+                suma += edad;
             }
 
-            double promedio = (double)suma / edades.Count; //Calcula el promdio de edades    double=decimales
-            Console.WriteLine($"La edad mayor es: {edadMayor} y el promedio es: {promedio:F2}"); //Muestra los resultados finales    F2 = 2 cifras decimales
+            double promedio = (double)suma / edades.Count;
+            Console.WriteLine($"La edad mayor es: {edadMayor} y el promedio es: {promedio:F2}");
         }
     }
 }
+
